@@ -1,0 +1,52 @@
+class Carro:
+    def __init__(self, cor, marca, modelo, ano, velocidade_maxima):
+        # Atributos principais do carro
+        self.cor = cor
+        self.marca = marca
+        self.modelo = modelo
+        self.ano = ano
+        self.velocidade_atual = 0
+        self.velocidade_maxima = velocidade_maxima
+       
+        # Mais 5 atributos importantes
+        self.combustivel = 50      
+        self.num_portas = 4
+        self.cambio = "Automático"
+        self.quilometragem = 0     # km rodados
+        self.motor = "2.0"
+
+    # Métodos (ações)
+    def acelerar(self, valor):
+        if self.velocidade_atual + valor <= self.velocidade_maxima:
+            self.velocidade_atual += valor
+        else:
+            self.velocidade_atual = self.velocidade_maxima
+        print(f"Acelerando... Velocidade atual: {self.velocidade_atual} km/h")
+
+    def frear(self, valor):
+        if self.velocidade_atual - valor >= 0:
+            self.velocidade_atual -= valor
+        else:
+            self.velocidade_atual = 0
+        print(f"Freando... Velocidade atual: {self.velocidade_atual} km/h")
+
+    def girar(self, direcao):
+        print(f"Virando o carro para a {direcao}...")
+
+    def reabastecer(self, litros):
+        self.combustivel += litros
+        print(f"Reabastecendo... Combustível atual: {self.combustivel} litros")
+
+    def __str__(self):
+        return f"{self.marca} {self.modelo} {self.ano} | Cor: {self.cor}"
+
+
+# Utilizando a classe carro
+carro1 = Carro(cor="Preto", marca="Toyota", modelo="Corolla", ano=2021, velocidade_maxima=220)
+
+print(carro1)  # Mostra o carro
+
+carro1.acelerar(50)
+carro1.frear(20)
+carro1.girar("esquerda")
+carro1.reabastecer(10)
